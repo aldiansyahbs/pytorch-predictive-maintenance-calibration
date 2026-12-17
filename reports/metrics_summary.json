@@ -1,0 +1,181 @@
+{
+  "cost_structure": {
+    "fn_cost_usd": 1500.0,
+    "fp_cost_usd": 100.0
+  },
+  "dataset_splits": {
+    "train": {
+      "n_samples": 7000,
+      "n_positives": 278,
+      "positive_rate": 0.03971428424119949,
+      "udi_min": 1,
+      "udi_max": 7000
+    },
+    "val": {
+      "n_samples": 1500,
+      "n_positives": 32,
+      "positive_rate": 0.02133333310484886,
+      "udi_min": 7001,
+      "udi_max": 8500
+    },
+    "test": {
+      "n_samples": 1500,
+      "n_positives": 29,
+      "positive_rate": 0.019333332777023315,
+      "udi_min": 8501,
+      "udi_max": 10000
+    }
+  },
+  "feature_names": [
+    "Air temperature [K]",
+    "Process temperature [K]",
+    "Rotational speed [rpm]",
+    "Torque [Nm]",
+    "Tool wear [min]",
+    "temp_diff",
+    "power_proxy",
+    "Type_L",
+    "Type_M",
+    "Type_H"
+  ],
+  "models": {
+    "baseline_bce": {
+      "display_name": "Baseline BCE",
+      "checkpoint": "baseline_bce_best.pt",
+      "mlflow_run_id": "c81f5170a70d435ca8c4e528b5e42f43",
+      "best_epoch": 52,
+      "best_val_pr_auc": 0.7573682094028272,
+      "learned_temperature": 1.1025654077529907,
+      "val_optimal_threshold": 0.05,
+      "val_optimal_cost": 12400.0,
+      "test_uncalibrated_t050": {
+        "threshold": 0.5,
+        "pr_auc": 0.710724595483206,
+        "roc_auc": 0.9712604608640616,
+        "brier_score": 0.009602632962313363,
+        "ece": 0.008774479867546084,
+        "false_negatives": 15,
+        "false_positives": 2,
+        "true_positives": 14,
+        "true_negatives": 1469,
+        "total_operational_cost": 22700.0
+      },
+      "test_calibrated_val_opt": {
+        "threshold": 0.05,
+        "pr_auc": 0.710724595483206,
+        "roc_auc": 0.9712604608640616,
+        "brier_score": 0.009477757882057866,
+        "ece": 0.007764220139487103,
+        "false_negatives": 8,
+        "false_positives": 25,
+        "true_positives": 21,
+        "true_negatives": 1446,
+        "total_operational_cost": 14500.0
+      }
+    },
+    "asymmetric_loss_15x": {
+      "display_name": "Asymmetric Loss 15x",
+      "checkpoint": "asymmetric_loss_15x_best.pt",
+      "mlflow_run_id": "895f94cf404043c3b0f4ffa510d0aa9e",
+      "best_epoch": 76,
+      "best_val_pr_auc": 0.7344292705703034,
+      "learned_temperature": 1.3453327417373657,
+      "val_optimal_threshold": 0.74,
+      "val_optimal_cost": 12700.0,
+      "test_uncalibrated_t050": {
+        "threshold": 0.5,
+        "pr_auc": 0.7349852804099543,
+        "roc_auc": 0.9410675355727982,
+        "brier_score": 0.013586317095200705,
+        "ece": 0.016135237624818947,
+        "false_negatives": 8,
+        "false_positives": 15,
+        "true_positives": 21,
+        "true_negatives": 1456,
+        "total_operational_cost": 13500.0
+      },
+      "test_calibrated_val_opt": {
+        "threshold": 0.74,
+        "pr_auc": 0.7349852804099543,
+        "roc_auc": 0.9410675355727982,
+        "brier_score": 0.013258659135079535,
+        "ece": 0.01298245090013855,
+        "false_negatives": 9,
+        "false_positives": 8,
+        "true_positives": 20,
+        "true_negatives": 1463,
+        "total_operational_cost": 14300.0
+      }
+    }
+  },
+  "variants": [
+    {
+      "variant_id": "baseline_bce_uncalibrated_t050",
+      "model": "Baseline BCE",
+      "calibration": "Uncalibrated",
+      "threshold_policy": "Default (0.50)",
+      "temperature": 1.0,
+      "threshold": 0.5,
+      "pr_auc": 0.710724595483206,
+      "roc_auc": 0.9712604608640616,
+      "brier_score": 0.009602632962313363,
+      "ece": 0.008774479867546084,
+      "false_negatives": 15,
+      "false_positives": 2,
+      "true_positives": 14,
+      "true_negatives": 1469,
+      "total_operational_cost": 22700.0
+    },
+    {
+      "variant_id": "baseline_bce_calibrated_opt",
+      "model": "Baseline BCE",
+      "calibration": "Temperature Scaled",
+      "threshold_policy": "Val-Optimal (0.05)",
+      "temperature": 1.1025654077529907,
+      "threshold": 0.05,
+      "pr_auc": 0.710724595483206,
+      "roc_auc": 0.9712604608640616,
+      "brier_score": 0.009477757882057866,
+      "ece": 0.007764220139487103,
+      "false_negatives": 8,
+      "false_positives": 25,
+      "true_positives": 21,
+      "true_negatives": 1446,
+      "total_operational_cost": 14500.0
+    },
+    {
+      "variant_id": "asymmetric_loss_15x_uncalibrated_t050",
+      "model": "Asymmetric Loss 15x",
+      "calibration": "Uncalibrated",
+      "threshold_policy": "Default (0.50)",
+      "temperature": 1.0,
+      "threshold": 0.5,
+      "pr_auc": 0.7349852804099543,
+      "roc_auc": 0.9410675355727982,
+      "brier_score": 0.013586317095200705,
+      "ece": 0.016135237624818947,
+      "false_negatives": 8,
+      "false_positives": 15,
+      "true_positives": 21,
+      "true_negatives": 1456,
+      "total_operational_cost": 13500.0
+    },
+    {
+      "variant_id": "asymmetric_loss_15x_calibrated_opt",
+      "model": "Asymmetric Loss 15x",
+      "calibration": "Temperature Scaled",
+      "threshold_policy": "Val-Optimal (0.74)",
+      "temperature": 1.3453327417373657,
+      "threshold": 0.74,
+      "pr_auc": 0.7349852804099543,
+      "roc_auc": 0.9410675355727982,
+      "brier_score": 0.013258659135079535,
+      "ece": 0.01298245090013855,
+      "false_negatives": 9,
+      "false_positives": 8,
+      "true_positives": 20,
+      "true_negatives": 1463,
+      "total_operational_cost": 14300.0
+    }
+  ]
+}

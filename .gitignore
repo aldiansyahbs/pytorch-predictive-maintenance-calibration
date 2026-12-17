@@ -1,0 +1,18 @@
+# Virtual environment
+.venv/
+
+# MLflow tracking
+mlruns/
+mlartifacts/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Model checkpoints
+checkpoints/*.pt
+
+# OS files
+.DS_Store
